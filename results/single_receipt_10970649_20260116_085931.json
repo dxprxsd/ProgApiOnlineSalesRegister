@@ -1,0 +1,16 @@
+[
+  {
+    "db_id": 10970649,
+    "payment_type": "full_payment",
+    "payment_type_name": "ПОЛНЫЙ РАСЧЕТ",
+    "advance_value": false,
+    "success": true,
+    "api_result": {
+      "uuid": "faef1337fcad426ab69d0db18a8e4b1f",
+      "status": "wait",
+      "error": null,
+      "timestamp": "16.01.2026 09:00:25"
+    },
+    "timestamp": "2026-01-16 08:59:31"
+  }
+]

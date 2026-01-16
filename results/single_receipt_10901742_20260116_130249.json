@@ -1,0 +1,68 @@
+[
+  {
+    "db_id": 10901742,
+    "payment_type": "full_payment",
+    "payment_type_name": "ПОЛНЫЙ РАСЧЕТ",
+    "advance_value": false,
+    "success": true,
+    "api_result": {
+      "uuid": "20df09841eef4c88a8038df8f90b6950",
+      "status": "wait",
+      "error": null,
+      "timestamp": "16.01.2026 13:03:43",
+      "receipt_info": {
+        "fiscal_receipt_number": 7,
+        "fiscal_document_number": 251,
+        "shift_number": 122,
+        "receipt_date": null,
+        "fn_number": "7380440902575011",
+        "ecr_registration_number": "0007049879031726",
+        "fiscal_document_attribute": 2130505551,
+        "total": 0.01,
+        "fns_site": "www.nalog.gov.ru",
+        "status": "done"
+      },
+      "full_response": {
+        "uuid": "20df09841eef4c88a8038df8f90b6950",
+        "error": null,
+        "status": "done",
+        "payload": {
+          "total": 0.01,
+          "fns_site": "www.nalog.gov.ru",
+          "fn_number": "7380440902575011",
+          "shift_number": 122,
+          "receipt_datetime": "16.01.2026 13:03:00",
+          "fiscal_receipt_number": 7,
+          "fiscal_document_number": 251,
+          "ecr_registration_number": "0007049879031726",
+          "fiscal_document_attribute": 2130505551
+        },
+        "group_code": "rji7156zeV",
+        "daemon_code": "1",
+        "device_code": "0007049879031726",
+        "warnings": null,
+        "external_id": "00984955202501093356_20260116130242",
+        "callback_url": "",
+        "timestamp": "16.01.2026 13:03:47"
+      },
+      "processing_time": 3.866863489151001,
+      "poll_count": 2
+    },
+    "timestamp": "2026-01-16 13:02:49",
+    "wait_mode": "СТАНДАРТНОЕ ОЖИДАНИЕ (30 сек)",
+    "wait_for_result": true,
+    "timeout_seconds": 30,
+    "receipt_info": {
+      "fiscal_receipt_number": 7,
+      "fiscal_document_number": 251,
+      "shift_number": 122,
+      "receipt_date": null,
+      "fn_number": "7380440902575011",
+      "ecr_registration_number": "0007049879031726",
+      "fiscal_document_attribute": 2130505551,
+      "total": 0.01,
+      "fns_site": "www.nalog.gov.ru",
+      "status": "done"
+    }
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "db_id": 10272771,
+    "payment_type": "advance",
+    "payment_type_name": "АВАНС",
+    "advance_value": true,
+    "code1c": "521",
+    "success": true,
+    "api_result": {
+      "uuid": "2c4495b506b9444d8bdd60756f29c19f",
+      "status": "wait",
+      "error": null,
+      "timestamp": "16.01.2026 14:02:33",
+      "receipt_info": {
+        "fiscal_receipt_number": 8,
+        "fiscal_document_number": 252,
+        "shift_number": 122,
+        "receipt_date": null,
+        "fn_number": "7380440902575011",
+        "ecr_registration_number": "0007049879031726",
+        "fiscal_document_attribute": 3371338554,
+        "total": 0.01,
+        "fns_site": "www.nalog.gov.ru",
+        "status": "done"
+      },
+      "full_response": {
+        "uuid": "2c4495b506b9444d8bdd60756f29c19f",
+        "error": null,
+        "status": "done",
+        "payload": {
+          "total": 0.01,
+          "fns_site": "www.nalog.gov.ru",
+          "fn_number": "7380440902575011",
+          "shift_number": 122,
+          "receipt_datetime": "16.01.2026 14:02:00",
+          "fiscal_receipt_number": 8,
+          "fiscal_document_number": 252,
+          "ecr_registration_number": "0007049879031726",
+          "fiscal_document_attribute": 3371338554
+        },
+        "group_code": "rji7156zeV",
+        "daemon_code": "1",
+        "device_code": "0007049879031726",
+        "warnings": null,
+        "external_id": "01376053202501253191_20260116140133",
+        "callback_url": "",
+        "timestamp": "16.01.2026 14:02:37"
+      },
+      "processing_time": 3.4110403060913086,
+      "poll_count": 2
+    },
+    "timestamp": "2026-01-16 14:01:39",
+    "wait_mode": "СТАНДАРТНОЕ ОЖИДАНИЕ (30 сек)",
+    "wait_for_result": true,
+    "timeout_seconds": 30,
+    "item_name": "Авансовый платеж",
+    "receipt_info": {
+      "fiscal_receipt_number": 8,
+      "fiscal_document_number": 252,
+      "shift_number": 122,
+      "receipt_date": null,
+      "fn_number": "7380440902575011",
+      "ecr_registration_number": "0007049879031726",
+      "fiscal_document_attribute": 3371338554,
+      "total": 0.01,
+      "fns_site": "www.nalog.gov.ru",
+      "status": "done"
+    }
+  }
+]

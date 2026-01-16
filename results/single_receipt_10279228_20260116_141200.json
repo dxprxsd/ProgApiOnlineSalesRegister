@@ -1,0 +1,70 @@
+[
+  {
+    "db_id": 10279228,
+    "payment_type": "advance",
+    "payment_type_name": "АВАНС",
+    "advance_value": true,
+    "code1c": "1431",
+    "success": true,
+    "api_result": {
+      "uuid": "9f142f1b31fb44a892389bcf0f42c9b1",
+      "status": "wait",
+      "error": null,
+      "timestamp": "16.01.2026 14:12:54",
+      "receipt_info": {
+        "fiscal_receipt_number": 9,
+        "fiscal_document_number": 253,
+        "shift_number": 122,
+        "receipt_date": null,
+        "fn_number": "7380440902575011",
+        "ecr_registration_number": "0007049879031726",
+        "fiscal_document_attribute": 2560230243,
+        "total": 0.01,
+        "fns_site": "www.nalog.gov.ru",
+        "status": "done"
+      },
+      "full_response": {
+        "uuid": "9f142f1b31fb44a892389bcf0f42c9b1",
+        "error": null,
+        "status": "done",
+        "payload": {
+          "total": 0.01,
+          "fns_site": "www.nalog.gov.ru",
+          "fn_number": "7380440902575011",
+          "shift_number": 122,
+          "receipt_datetime": "16.01.2026 14:12:00",
+          "fiscal_receipt_number": 9,
+          "fiscal_document_number": 253,
+          "ecr_registration_number": "0007049879031726",
+          "fiscal_document_attribute": 2560230243
+        },
+        "group_code": "rji7156zeV",
+        "daemon_code": "1",
+        "device_code": "0007049879031726",
+        "warnings": null,
+        "external_id": "01156309202501309724_20260116141154",
+        "callback_url": "",
+        "timestamp": "16.01.2026 14:12:57"
+      },
+      "processing_time": 3.2351980209350586,
+      "poll_count": 2
+    },
+    "timestamp": "2026-01-16 14:12:00",
+    "wait_mode": "СТАНДАРТНОЕ ОЖИДАНИЕ (30 сек)",
+    "wait_for_result": true,
+    "timeout_seconds": 30,
+    "item_name": "АДО домов индивидуальной застройки и г/п к ним",
+    "receipt_info": {
+      "fiscal_receipt_number": 9,
+      "fiscal_document_number": 253,
+      "shift_number": 122,
+      "receipt_date": null,
+      "fn_number": "7380440902575011",
+      "ecr_registration_number": "0007049879031726",
+      "fiscal_document_attribute": 2560230243,
+      "total": 0.01,
+      "fns_site": "www.nalog.gov.ru",
+      "status": "done"
+    }
+  }
+]

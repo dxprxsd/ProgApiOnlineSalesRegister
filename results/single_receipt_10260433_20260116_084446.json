@@ -1,0 +1,16 @@
+[
+  {
+    "db_id": 10260433,
+    "payment_type": "advance",
+    "payment_type_name": "АВАНС",
+    "advance_value": true,
+    "success": true,
+    "api_result": {
+      "uuid": "520485fc350b418599e2aa2ddb7b007f",
+      "status": "wait",
+      "error": null,
+      "timestamp": "16.01.2026 08:45:41"
+    },
+    "timestamp": "2026-01-16 08:44:46"
+  }
+]
