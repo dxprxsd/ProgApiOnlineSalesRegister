@@ -690,15 +690,20 @@ class ReceiptConverter:
     def convert_db_to_api_v4(self, receipt_data: Dict, operation: str = "sell") -> Dict:
         """
         Преобразует данные из таблицы io_check_export в формат для API Инитпро-Касса v4
-        
-        Поля таблицы:
-        id, pay_id, name_cl, f_u, v_nds, bnds, snds, num_rs, num_doc, date_doc, 
-        date_pay, code1c, pack_id, rec_id, num_doc1c, email, advance
         """
-        # 1. Определение НДС
+        # 1. Определение НДС (из БД)
         vat_percent = receipt_data.get("v_nds", 22)
-        vat_sum = float(receipt_data.get("bnds", 0))
+        # ВАЖНОЕ ИЗМЕНЕНИЕ: НЕ берем сумму НДС из БД, а рассчитываем сами
+        total_sum = float(receipt_data.get("snds", 0))  # Общая сумма чека
         
+        # РАСЧЕТ СУММЫ НДС В КОДЕ
+        if vat_percent == 0:
+            vat_sum = 0.0
+        else:
+            # Формула: сумма НДС = общая сумма × (ставка НДС / (100 + ставка НДС))
+            vat_sum = round(total_sum * (vat_percent / (100 + vat_percent)), 2)
+        
+        # Определение типа НДС для API
         if vat_percent in [20, 22]:  
             vat_type = "vat22"     
         elif vat_percent == 10:
@@ -714,7 +719,7 @@ class ReceiptConverter:
             vat_type = "none"
             vat_sum = 0.0
         
-        # 2. Определение системы налогообложения
+        # 2. Определение системы налогообложения (остается без изменений)
         f_u_value = str(receipt_data.get("f_u", "")).strip().lower()
         sno_type = "osn"  # По умолчанию
         
@@ -730,7 +735,7 @@ class ReceiptConverter:
         elif "единый сельскохозяйственный" in f_u_value:
             sno_type = "esn"
         
-        # 3. Внешний идентификатор
+        # 3. Внешний идентификатор (без изменений)
         pay_id = str(receipt_data.get('pay_id', '')).strip()
         if not pay_id:
             pay_id = str(receipt_data.get('id', ''))
@@ -738,7 +743,7 @@ class ReceiptConverter:
         timestamp_suffix = datetime.now().strftime('%Y%m%d%H%M%S')
         external_id = f"{pay_id}_{timestamp_suffix}"[:128]
         
-        # 4. Обработка даты
+        # 4. Обработка даты (без изменений)
         timestamp = receipt_data.get('date_doc', datetime.now())
         
         if isinstance(timestamp, str):
@@ -762,7 +767,7 @@ class ReceiptConverter:
         else:
             timestamp = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
         
-        # 5. Определение типа оплаты
+        # 5. Определение типа оплаты (без изменений)
         advance_value = receipt_data.get('advance')
         if advance_value == 1:
             payment_method = "advance"
@@ -775,28 +780,25 @@ class ReceiptConverter:
         else:
             payment_method = "full_payment"
         
-        # 6. Определение предмета расчета
+        # 6. Определение предмета расчета (без изменений)
         if advance_value == 1:
             payment_object = "payment"  # Аванс/предоплата
         else:
             payment_object = "commodity"  # По умолчанию товар
         
-        # 7. Данные клиента
+        # 7. Данные клиента - ВАЖНОЕ ИЗМЕНЕНИЕ: убираем ФИО
         client_email = receipt_data.get("email", "").strip()
         if not client_email:
             client_email = "none"
         
-        client_name = receipt_data.get("name_cl", "").strip()
-        if not client_name:
-            client_name = "Покупатель"
+        # Убираем имя клиента полностью
+        client_name = ""  # Пустая строка вместо имени
         
-        # 8. Определение названия товара/услуги (ИСПРАВЛЕННАЯ ЛОГИКА)
-        # ВСЕГДА ищем название услуги по коду code1c, даже для авансов!
+        # 8. Определение названия товара/услуги
         code1c = receipt_data.get("code1c", "")
         item_name = None
         
         if code1c:
-            # Получаем название услуги из таблицы to_ao
             service_name = self.get_service_name(code1c)
             if service_name:
                 item_name = service_name
@@ -807,11 +809,9 @@ class ReceiptConverter:
             advance_value = receipt_data.get('advance')
             
             if advance_value == 1:
-                # Для авансов используем стандартное название
                 item_name = "Авансовый платеж"
                 print("ℹ Используется стандартное название для аванса")
             else:
-                # Для не-авансов используем fallback
                 num_doc = receipt_data.get("num_doc", "")
                 if num_doc:
                     item_name = f"Товар/услуга по документу {num_doc}"
@@ -819,20 +819,14 @@ class ReceiptConverter:
                     item_name = "Товар/услуга"
                 print("ℹ Используется fallback название")
         
-        # 9. Финансовые данные
-        total_sum = float(receipt_data.get("snds", 0))
+        # 9. Финансовые данные (уже получили выше total_sum)
         price_per_unit = total_sum
         
-        if total_sum <= 0:
-            print(f"Внимание: сумма чека {total_sum} <= 0 для записи ID: {receipt_data.get('id')}")
-        
-        # 10. Конфигурация компании
-        company_config = {
-            "email": COMPANY_CONFIG["email"],
-            "inn": COMPANY_CONFIG["inn"],
-            "payment_address": COMPANY_CONFIG["payment_address"],
-            "sno": sno_type
-        }
+        # 10. Добавляем информацию о сумме НДС в название позиции для наглядности
+        # (Это делается только для вывода в консоль, в API данные передаются отдельно)
+        vat_info_for_display = ""
+        if vat_percent > 0:
+            vat_info_for_display = f" (НДС {vat_percent}%: {vat_sum:.2f} руб.)"
         
         # 11. Формирование чека
         api_data = {
@@ -847,10 +841,10 @@ class ReceiptConverter:
                     "name": client_name[:256],
                 },
                 "company": {
-                    "email": company_config["email"],
-                    "sno": company_config["sno"],
-                    "inn": company_config["inn"],
-                    "payment_address": company_config["payment_address"]
+                    "email": COMPANY_CONFIG["email"],
+                    "sno": sno_type,
+                    "inn": COMPANY_CONFIG["inn"],
+                    "payment_address": COMPANY_CONFIG["payment_address"]
                 },
                 "items": [
                     {
@@ -863,7 +857,7 @@ class ReceiptConverter:
                         "payment_object": payment_object,
                         "vat": {
                             "type": vat_type,
-                            "sum": vat_sum
+                            "sum": vat_sum  # Рассчитанная сумма НДС
                         }
                     }
                 ],
@@ -877,13 +871,27 @@ class ReceiptConverter:
             }
         }
         
-        # 12. Дополнительные поля (опционально)
+        # 12. Выводим информацию о НДС в консоль
+        print(f"\n💰 РАСЧЕТ НДС:")
+        print(f"   Общая сумма: {total_sum:.2f} руб.")
+        print(f"   Ставка НДС: {vat_percent}%")
+        print(f"   Сумма НДС: {vat_sum:.2f} руб.")
+        print(f"   Сумма без НДС: {total_sum - vat_sum:.2f} руб.")
+        
+        # 13. Дополнительные поля (опционально)
         num_doc = receipt_data.get("num_doc", "")
         if num_doc:
             api_data["receipt"]["additional_user_props"] = {
                 "name": "Номер документа",
                 "value": str(num_doc)[:256]
             }
+        
+        # Сохраняем расчетные данные для вывода в лог
+        api_data["_calculated_vat"] = {
+            "percent": vat_percent,
+            "amount": vat_sum,
+            "total_without_vat": total_sum - vat_sum
+        }
         
         return api_data
     
